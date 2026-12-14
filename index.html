@@ -4,10 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="theme-color" content="#7655e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ZahlenZauber">
+
+<link rel="icon" type="image/png" href="/zahlenzauber/icon.png">
+<link rel="apple-touch-icon" href="/zahlenzauber/icon.png">
+
 <title>ZahlenZauber</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -16,6 +26,7 @@ body {
   color: #38265f;
   padding: 22px 14px;
 }
+
 .app {
   max-width: 650px;
   margin: auto;
@@ -25,19 +36,31 @@ body {
   box-shadow: 0 12px 35px #6044a533;
   text-align: center;
 }
-.logo { font-size: 58px; margin: 0; }
+
+.logo {
+  font-size: 58px;
+  margin: 0;
+}
+
 h1 {
   font-size: 36px;
   color: #7655e8;
   margin: 5px 0;
 }
-.subtitle { color: #887ca5; margin-bottom: 22px; }
+
+.subtitle {
+  color: #887ca5;
+  margin-bottom: 22px;
+}
+
 h2 { color: #6546c7; }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(2,1fr);
   gap: 12px;
 }
+
 .tile {
   border: 0;
   border-radius: 20px;
@@ -50,18 +73,27 @@ h2 { color: #6546c7; }
   box-shadow: 0 5px 0 #0002;
   transition: transform .15s;
 }
+
 .tile:active { transform: scale(.96); }
-.tile span { display:block; font-size: 34px; margin-bottom: 6px; }
+
+.tile span {
+  display: block;
+  font-size: 34px;
+  margin-bottom: 6px;
+}
+
 .add { background:#ff8b45; }
 .sub { background:#42b9e8; }
 .mul { background:#a879e9; }
 .div { background:#52c99a; }
+
 .panel {
   background:#f4efff;
   border-radius:20px;
   padding:18px;
   margin-top:18px;
 }
+
 select, input {
   width:100%;
   padding:14px;
@@ -72,6 +104,7 @@ select, input {
   background:white;
   color:#38265f;
 }
+
 .mainbtn {
   border:0;
   background:#7655e8;
@@ -85,7 +118,12 @@ select, input {
   width:100%;
   box-shadow:0 5px 0 #5035ad;
 }
-.mainbtn:active { transform:translateY(3px); box-shadow:0 2px 0 #5035ad; }
+
+.mainbtn:active {
+  transform:translateY(3px);
+  box-shadow:0 2px 0 #5035ad;
+}
+
 .back {
   background:#eee8ff;
   color:#6546c7;
@@ -96,12 +134,14 @@ select, input {
   cursor:pointer;
   margin-bottom:12px;
 }
+
 .question {
   font-size:38px;
   font-weight:bold;
   margin:25px 0;
   color:#6546c7;
 }
+
 .stats {
   display:flex;
   justify-content:space-around;
@@ -109,10 +149,27 @@ select, input {
   font-weight:bold;
   color:#7655e8;
 }
-.feedback { font-size:20px; font-weight:bold; min-height:30px; margin:12px; }
+
+.feedback {
+  font-size:20px;
+  font-weight:bold;
+  min-height:30px;
+  margin:12px;
+}
+
 .hidden { display:none; }
-.stars { font-size:28px; letter-spacing:5px; }
-footer { color:#887ca5; font-size:13px; margin-top:22px; }
+
+.stars {
+  font-size:28px;
+  letter-spacing:5px;
+}
+
+footer {
+  color:#887ca5;
+  font-size:13px;
+  margin-top:22px;
+}
+
 @media(max-width:390px) {
   h1 { font-size:30px; }
   .app { padding:18px; }
@@ -120,22 +177,40 @@ footer { color:#887ca5; font-size:13px; margin-top:22px; }
 }
 </style>
 </head>
+
 <body>
 <main class="app">
+
   <div class="logo">🪄✨</div>
   <h1>ZahlenZauber</h1>
-  <p class="subtitle">Dein Abenteuer in der Welt der Mathematik!</p>
+  <p class="subtitle">
+    Dein Abenteuer in der Welt der Mathematik!
+  </p>
 
   <section id="home">
     <h2>🌟 Was möchtest du üben?</h2>
+
     <div class="grid">
-      <button class="tile add" onclick="start('+')"><span>➕</span>Plus</button>
-      <button class="tile sub" onclick="start('-')"><span>➖</span>Minus</button>
-      <button class="tile mul" onclick="start('*')"><span>✖️</span>Mal</button>
-      <button class="tile div" onclick="start('/')"><span>➗</span>Geteilt</button>
+      <button class="tile add" onclick="start('+')">
+        <span>➕</span>Plus
+      </button>
+
+      <button class="tile sub" onclick="start('-')">
+        <span>➖</span>Minus
+      </button>
+
+      <button class="tile mul" onclick="start('*')">
+        <span>✖️</span>Mal
+      </button>
+
+      <button class="tile div" onclick="start('/')">
+        <span>➗</span>Geteilt
+      </button>
     </div>
+
     <div class="panel">
       <h2>🎯 Schwierigkeitsstufe</h2>
+
       <select id="level">
         <option value="10">🐣 Leicht – bis 10</option>
         <option value="100">🐥 Mittel – bis 100</option>
@@ -145,39 +220,73 @@ footer { color:#887ca5; font-size:13px; margin-top:22px; }
   </section>
 
   <section id="game" class="hidden">
-    <button class="back" onclick="goHome()">← Zurück zum Menü</button>
+
+    <button class="back" onclick="goHome()">
+      ← Zurück zum Menü
+    </button>
+
     <div class="stats">
       <span id="round">Aufgabe 1 von 10</span>
       <span id="score">⭐ 0 Punkte</span>
     </div>
+
     <div class="stars">🌈 ⭐ 🌈</div>
-    <div class="question" id="question">5 + 3 = ?</div>
-    <input id="answer" type="number" placeholder="Deine Antwort"
-      inputmode="numeric">
-    <button class="mainbtn" onclick="checkAnswer()">Antwort prüfen ✨</button>
+
+    <div class="question" id="question">
+      5 + 3 = ?
+    </div>
+
+    <input
+      id="answer"
+      type="number"
+      placeholder="Deine Antwort"
+      inputmode="numeric"
+    >
+
+    <button class="mainbtn" onclick="checkAnswer()">
+      Antwort prüfen ✨
+    </button>
+
     <div class="feedback" id="feedback"></div>
   </section>
 
   <section id="result" class="hidden">
+
     <div class="logo">🏆</div>
+
     <h2>Super gemacht!</h2>
-    <p id="finalScore" style="font-size:23px;font-weight:bold"></p>
+
+    <p id="finalScore"
+       style="font-size:23px;font-weight:bold">
+    </p>
+
     <div id="reward" class="stars"></div>
+
     <p>Du bist ein echter ZahlenZauberer! 🪄</p>
-    <button class="mainbtn" onclick="goHome()">Noch einmal spielen</button>
+
+    <button class="mainbtn" onclick="goHome()">
+      Noch einmal spielen
+    </button>
   </section>
-  <footer>💜 ZahlenZauber – Rechnen macht Spaß! 💜</footer>
+
+  <footer>
+    💜 ZahlenZauber – Rechnen macht Spaß! 💜
+  </footer>
+
 </main>
 
 <script>
 let operation = "+";
 let a = 0, b = 0, correct = 0;
-let task = 0, points = 0, limit = 10;
+let task = 0, points = 0;
+let limit = 10;
 const total = 10;
 
 function show(id) {
   ["home","game","result"].forEach(x =>
-    document.getElementById(x).classList.add("hidden"));
+    document.getElementById(x).classList.add("hidden")
+  );
+
   document.getElementById(id).classList.remove("hidden");
 }
 
@@ -188,95 +297,135 @@ function random(min,max) {
 function start(op) {
   operation = op;
   limit = Number(document.getElementById("level").value);
+
   task = 0;
   points = 0;
+
   show("game");
   newTask();
 }
 
 function newTask() {
   task++;
+
   if(task > total) {
     finish();
     return;
   }
 
   if(operation === "+") {
-    a=random(0,limit);
-    b=random(0,limit);
-    correct=a+b;
+    a = random(0,limit);
+    b = random(0,limit);
+    correct = a+b;
+
   } else if(operation === "-") {
-    a=random(0,limit);
-    b=random(0,a);
-    correct=a-b;
+    a = random(0,limit);
+    b = random(0,a);
+    correct = a-b;
+
   } else if(operation === "*") {
-    a=random(1,limit);
-    b=random(1,Math.max(1,Math.floor(limit/a)));
-    correct=a*b;
+    a = random(1,limit);
+    b = random(1,Math.max(1,Math.floor(limit/a)));
+    correct = a*b;
+
   } else {
-    b=random(1,limit);
-    correct=random(1,Math.max(1,Math.floor(limit/b)));
-    a=b*correct;
+    b = random(1,limit);
+    correct = random(1,Math.max(1,Math.floor(limit/b)));
+    a = b*correct;
   }
 
-  const symbol = operation === "*" ? "×" :
-                 operation === "/" ? "÷" : operation;
+  const symbol =
+    operation === "*" ? "×" :
+    operation === "/" ? "÷" : operation;
+
   document.getElementById("question").textContent =
     a+" "+symbol+" "+b+" = ?";
+
   document.getElementById("round").textContent =
     "Aufgabe "+task+" von "+total;
+
   document.getElementById("score").textContent =
     "⭐ "+points+" Punkte";
-  document.getElementById("feedback").textContent="";
-  document.getElementById("answer").value="";
+
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("answer").value = "";
+
+  document.querySelector("#game .mainbtn").textContent =
+    "Antwort prüfen ✨";
+
+  document.querySelector("#game .mainbtn").onclick =
+    checkAnswer;
+
   document.getElementById("answer").focus();
 }
 
 function checkAnswer() {
-  const field=document.getElementById("answer");
-  if(field.value.trim()==="") {
-    document.getElementById("feedback").textContent="Gib zuerst eine Antwort ein! 😊";
+  const field = document.getElementById("answer");
+
+  if(field.value.trim() === "") {
+    document.getElementById("feedback").textContent =
+      "Gib zuerst eine Antwort ein! 😊";
     return;
   }
-  const value=Number(field.value);
-  if(value===correct) {
+
+  const value = Number(field.value);
+
+  if(value === correct) {
     points++;
-    document.getElementById("feedback").textContent="🎉 Richtig! Toll gemacht!";
-    document.getElementById("feedback").style.color="#20a66b";
+
+    document.getElementById("feedback").textContent =
+      "🎉 Richtig! Toll gemacht!";
+
+    document.getElementById("feedback").style.color =
+      "#20a66b";
+
   } else {
-    document.getElementById("feedback").textContent=
+    document.getElementById("feedback").textContent =
       "😊 Fast! Richtig wäre "+correct+".";
-    document.getElementById("feedback").style.color="#e87548";
+
+    document.getElementById("feedback").style.color =
+      "#e87548";
   }
-  document.getElementById("score").textContent="⭐ "+points+" Punkte";
+
+  document.getElementById("score").textContent =
+    "⭐ "+points+" Punkte";
+
   document.querySelector("#game .mainbtn").textContent =
-    task===total ? "Ergebnis ansehen 🏆" : "Nächste Aufgabe ➜";
-  document.querySelector("#game .mainbtn").onclick=nextTask;
+    task === total
+      ? "Ergebnis ansehen 🏆"
+      : "Nächste Aufgabe ➜";
+
+  document.querySelector("#game .mainbtn").onclick =
+    nextTask;
 }
 
 function nextTask() {
-  document.querySelector("#game .mainbtn").textContent="Antwort prüfen ✨";
-  document.querySelector("#game .mainbtn").onclick=checkAnswer;
   newTask();
 }
 
 function finish() {
   show("result");
-  document.getElementById("finalScore").textContent=
+
+  document.getElementById("finalScore").textContent =
     "Du hast "+points+" von "+total+" Aufgaben richtig!";
-  document.getElementById("reward").textContent=
-    points>=8 ? "⭐⭐⭐⭐⭐" : points>=5 ? "⭐⭐⭐" : "⭐";
+
+  document.getElementById("reward").textContent =
+    points >= 8 ? "⭐⭐⭐⭐⭐" :
+    points >= 5 ? "⭐⭐⭐" : "⭐";
 }
 
 function goHome() {
   show("home");
 }
-document.getElementById("answer").addEventListener("keydown",e=>{
-  if(e.key==="Enter") {
-    const button=document.querySelector("#game .mainbtn");
-    button.click();
+
+document.getElementById("answer").addEventListener(
+  "keydown", e => {
+    if(e.key === "Enter") {
+      document.querySelector("#game .mainbtn").click();
+    }
   }
-});
+);
 </script>
+
 </body>
 </html>
