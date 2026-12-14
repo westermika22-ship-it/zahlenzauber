@@ -1,10 +1,10 @@
-
 # ✨ ZahlenZauber
-### Dein Abenteuer in der Welt der Mathematik
+
+### Dein Abenteuer in der Welt der Mathematik!
 
 Willkommen bei ZahlenZauber!
 
-ZahlenZauber ist ein Mathematik-Lernprogramm, das im Rahmen eines Schulprojekts an den Berufsbildenden Schulen Papenburg entwickelt wird.
+ZahlenZauber ist ein Mathematik-Lernprogramm, das im Rahmen eines Schulprojekts an den Berufsbildenden Schulen Papenburg entwickelt wurde.
 
 Das Programm wurde in C++ geschrieben und soll Grundschülern dabei helfen, spielerisch das Rechnen zu üben.
 
@@ -16,11 +16,14 @@ Unser Ziel ist es, ein einfaches, verständliches und kinderfreundliches Lernpro
 
 Das Programm bietet folgende Funktionen:
 
-- Addition und Subtraktion
+- Addition (+)
+- Subtraktion (-)
+- Multiplikation (*)
+- Division (/)
 - Drei Schwierigkeitsstufen:
-  - Leicht: Zahlen bis 10
-  - Mittel: Zahlen bis 100
-  - Schwer: Zahlen bis 1000
+  - 🟢 Leicht: Zahlen bis 10
+  - 🟡 Mittel: Zahlen bis 100
+  - 🔴 Schwer: Zahlen bis 1000
 - Zufällig generierte Rechenaufgaben
 - Zehn Aufgaben pro Trainingsrunde
 - Automatische Überprüfung der Antworten
@@ -28,35 +31,36 @@ Das Programm bietet folgende Funktionen:
 - Persönliche Punkteauswertung
 - Wiederholung durch Rückkehr zum Hauptmenü
 
-## 🛠️ Verwendete Technologien
+## 💻 Verwendete Technologien
 
-- Programmiersprache: C++
-- Entwicklungsumgebung: OnlineGDB
-- Versionsverwaltung: GitHub
+- C++
+- iostream
+- string
+- sstream
+- random
 
-## ▶️ Programm starten
+## 🚀 Programm starten
 
-1. Öffne die Datei `main.cpp`.
-2. Kopiere den Quellcode.
-3. Öffne den Online-Compiler von OnlineGDB.
-4. Wähle die Programmiersprache C++.
-5. Füge den Code ein.
-6. Klicke auf Run.
+1. Lade die Datei `main.cpp` herunter.
+2. Öffne sie in einer C++-Entwicklungsumgebung.
+3. Kompiliere das Programm mit einem C++-Compiler.
+4. Starte das Programm.
+5. Gib deinen Namen ein und beginne mit dem Rechnen!
+
+## 📖 Dokumentation
+
+Weitere Informationen zum Projekt findest du in der Datei [Dokumentation.md](Dokumentation.md).
 
 ## 👨‍💻 Projektinformationen
 
 **Projektname:** ZahlenZauber
 
-**Projektthema:** Erstellung eines Mathematik-Lernprogramms in C++
+**Programmiersprache:** C++
 
-**Schule:** Berufsbildende Schulen Papenburg – Technik und Wirtschaft
+**Projektart:** Schulprojekt
 
-**Zielgruppe:** Grundschüler
-
-## 💡 Unsere Projektidee
-
-Wir möchten Kindern zeigen, dass Mathematik Spaß machen kann. Durch zufällige Aufgaben, verschiedene Schwierigkeitsstufen und direkte Rückmeldungen soll das Lernen abwechslungsreich und motivierend gestaltet werden.
+**Entwicklungsort:** Berufsbildende Schulen Papenburg
 
 ---
 
-*ZahlenZauber – Rechnen lernen mit Spaß!*
+✨ Viel Spaß beim Rechnen mit ZahlenZauber!
