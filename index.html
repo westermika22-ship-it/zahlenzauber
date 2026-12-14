@@ -1,124 +1,539 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7655e8"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7655e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ZahlenZauber">
-<link rel="icon" href="/zahlenzauber/icon.png"><link rel="apple-touch-icon" href="/zahlenzauber/icon.png">
+<link rel="icon" href="/zahlenzauber/icon.png">
+<link rel="apple-touch-icon" href="/zahlenzauber/icon.png">
 <title>ZahlenZauber</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"Trebuchet MS",Arial,sans-serif;background:linear-gradient(135deg,#83e8ff,#c9a7ff,#ffb9d5);color:#38265f;padding:22px 14px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS",Arial,sans-serif;background:linear-gradient(135deg,#83e8ff,#c9a7ff,#ffb9d5);color:#38265f;padding:22px 14px}
 .app{max-width:650px;margin:auto;background:#fff;border-radius:30px;padding:25px;box-shadow:0 12px 35px #6044a533;text-align:center}
-.logo{font-size:58px}h1{font-size:36px;color:#7655e8;margin:5px 0}.subtitle,footer,.hint{color:#887ca5}h2{color:#6546c7}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{border:0;border-radius:20px;padding:20px 8px;color:white;font-size:20px;font-weight:bold;cursor:pointer;min-height:105px;box-shadow:0 5px 0 #0002}
-.tile span{display:block;font-size:34px;margin-bottom:6px}.add{background:#ff8b45}.sub{background:#42b9e8}.mul{background:#a879e9}.div{background:#52c99a}
-.panel{background:#f4efff;border-radius:20px;padding:18px;margin-top:18px}select,input{width:100%;padding:14px;border:2px solid #d9cafa;border-radius:14px;font-size:18px;margin:8px 0;background:white;color:#38265f}
+.logo{font-size:58px}
+h1{font-size:36px;color:#7655e8;margin:5px 0}
+.subtitle,footer,.hint{color:#887ca5}
+h2{color:#6546c7}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{border:0;border-radius:20px;padding:20px 8px;color:white;font-size:20px;font-weight:bold;cursor:pointer;min-height:105px;box-shadow:0 5px 0 #0002}
+.tile span{display:block;font-size:34px;margin-bottom:6px}
+.add{background:#ff8b45}.sub{background:#42b9e8}.mul{background:#a879e9}.div{background:#52c99a}
+.blitz{background:linear-gradient(135deg,#ff9b35,#ed4b70);width:100%;margin-top:15px;min-height:85px}
+.panel{background:#f4efff;border-radius:20px;padding:18px;margin-top:18px}
+select,input{width:100%;padding:14px;border:2px solid #d9cafa;border-radius:14px;font-size:18px;margin:8px 0;background:white;color:#38265f}
 .mainbtn{border:0;background:#7655e8;color:white;border-radius:16px;padding:15px 25px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:10px;width:100%;box-shadow:0 5px 0 #5035ad}
+.mainbtn:disabled{opacity:.6;cursor:not-allowed}
 .back,.smallbtn{background:#eee8ff;color:#6546c7;border:0;padding:11px 16px;border-radius:12px;font-size:15px;cursor:pointer;margin:4px}
-.question{font-size:38px;font-weight:bold;margin:25px 0;color:#6546c7}.stats{display:flex;justify-content:space-around;gap:10px;font-weight:bold;color:#7655e8;flex-wrap:wrap}
-.feedback{font-size:18px;font-weight:bold;min-height:30px;margin:12px}.hidden{display:none}.stars{font-size:28px;letter-spacing:5px}footer{font-size:13px;margin-top:22px}
-.rankrow{display:flex;gap:10px;padding:12px;margin:7px 0;background:#f4efff;border-radius:13px;text-align:left;font-weight:bold}.rankname{flex:1;overflow-wrap:anywhere}.rankpoints{color:#6546c7;white-space:nowrap}
+.question{font-size:38px;font-weight:bold;margin:25px 0;color:#6546c7}
+.stats{display:flex;justify-content:space-around;gap:10px;font-weight:bold;color:#7655e8;flex-wrap:wrap}
+.feedback{font-size:18px;font-weight:bold;min-height:30px;margin:12px}
+.hidden{display:none}
+.stars{font-size:28px;letter-spacing:5px}
+footer{font-size:13px;margin-top:22px}
+.rankrow{display:flex;gap:10px;padding:12px;margin:7px 0;background:#f4efff;border-radius:13px;text-align:left;font-weight:bold}
+.rankname{flex:1;overflow-wrap:anywhere}
+.rankpoints{color:#6546c7;white-space:nowrap}
+.timer{font-size:30px;font-weight:bold;color:#ed704b;margin:12px}
+.blitzlabel{background:#fff0e8;color:#d65a39;border-radius:12px;padding:10px;font-weight:bold;margin:12px 0}
 @media(max-width:390px){h1{font-size:30px}.app{padding:18px}.tile{font-size:17px}}
-</style></head>
-<body><main class="app">
-<div class="logo">🪄✨</div><h1>ZahlenZauber</h1><p class="subtitle">Dein Abenteuer in der Welt der Mathematik!</p>
-<div><button class="smallbtn" onclick="openRanking()">🏆 Rangliste</button><span class="smallbtn" id="playerBadge">Spieler wird geladen …</span></div>
+</style>
+</head>
 
-<section id="profile" class="hidden"><div class="panel"><h2>🧙 Wie heißt du?</h2><p>Wähle einen Fantasienamen für die Rangliste.</p>
-<input id="nickname" maxlength="20" placeholder="Dein Spielername"><button class="mainbtn" onclick="registerPlayer()">Los geht's! ✨</button>
-<p class="hint">Bitte verwende keine persönlichen Daten oder deinen vollständigen Namen.</p><div id="profileFeedback" class="feedback"></div></div></section>
+<body>
+<main class="app">
+<div class="logo">🪄✨</div>
+<h1>ZahlenZauber</h1>
+<p class="subtitle">Dein Abenteuer in der Welt der Mathematik!</p>
 
-<section id="home" class="hidden"><h2>🌟 Was möchtest du üben?</h2><div class="grid">
-<button class="tile add" onclick="start('+')"><span>➕</span>Plus</button><button class="tile sub" onclick="start('-')"><span>➖</span>Minus</button>
-<button class="tile mul" onclick="start('*')"><span>✖️</span>Mal</button><button class="tile div" onclick="start('/')"><span>➗</span>Geteilt</button></div>
-<div class="panel"><h2>🎯 Schwierigkeitsstufe</h2><select id="level"><option value="10">🐣 Leicht – bis 10</option><option value="100">🐥 Mittel – bis 100</option><option value="1000">🦉 Schwer – bis 1000</option></select></div></section>
+<div>
+<button class="smallbtn" onclick="openRanking()">🏆 Rangliste</button>
+<span class="smallbtn" id="playerBadge">Spieler wird geladen …</span>
+</div>
 
-<section id="game" class="hidden"><button class="back" onclick="goHome()">← Zurück zum Menü</button>
-<div class="stats"><span id="round">Aufgabe 1 von 10</span><span id="score">⭐ 0 Punkte</span></div><div class="stars">🌈 ⭐ 🌈</div>
-<div class="question" id="question">5 + 3 = ?</div><input id="answer" type="number" placeholder="Deine Antwort" inputmode="numeric">
-<button class="mainbtn" id="gameButton" onclick="checkAnswer()">Antwort prüfen ✨</button><div class="feedback" id="feedback"></div></section>
+<section id="profile" class="hidden">
+<div class="panel">
+<h2>🧙 Wie heißt du?</h2>
+<p>Wähle einen Fantasienamen für die Rangliste.</p>
+<input id="nickname" maxlength="20" placeholder="Dein Spielername">
+<button class="mainbtn" onclick="registerPlayer()">Los geht's! ✨</button>
+<p class="hint">Bitte verwende keine persönlichen Daten oder deinen vollständigen Namen.</p>
+<div id="profileFeedback" class="feedback"></div>
+</div>
+</section>
 
-<section id="result" class="hidden"><div class="logo">🏆</div><h2>Super gemacht!</h2><p id="finalScore" style="font-size:23px;font-weight:bold"></p>
-<p id="totalScore" style="font-weight:bold;color:#6546c7"></p><div id="reward" class="stars"></div><p>Du bist ein echter ZahlenZauberer! 🪄</p>
-<button class="mainbtn" onclick="goHome()">Noch einmal spielen</button><button class="smallbtn" onclick="openRanking()">🏆 Rangliste ansehen</button></section>
+<section id="home" class="hidden">
+<h2>🌟 Was möchtest du üben?</h2>
 
-<section id="ranking" class="hidden"><button class="back" onclick="goHome()">← Zurück zum Menü</button><h2>🏆 Die große Rangliste</h2>
-<p class="hint">Die besten ZahlenZauberer aus allen Geräten!</p><div id="rankingList">Rangliste wird geladen …</div>
-<button class="mainbtn" onclick="openRanking()">🔄 Aktualisieren</button></section>
-<footer>💜 ZahlenZauber – Rechnen macht Spaß! 💜</footer></main>
+<div class="grid">
+<button class="tile add" onclick="start('+')"><span>➕</span>Plus</button>
+<button class="tile sub" onclick="start('-')"><span>➖</span>Minus</button>
+<button class="tile mul" onclick="start('*')"><span>✖️</span>Mal</button>
+<button class="tile div" onclick="start('/')"><span>➗</span>Geteilt</button>
+</div>
+
+<button class="tile blitz" onclick="startBlitz()">
+<span>⚡</span>BLITZMODUS
+<br><small>3 Sekunden pro Aufgabe · Doppelte Punkte</small>
+</button>
+
+<div class="panel">
+<h2>🎯 Schwierigkeitsstufe</h2>
+<select id="level">
+<option value="10">🐣 Leicht – bis 10</option>
+<option value="100">🐥 Mittel – bis 100</option>
+<option value="1000">🦉 Schwer – bis 1000</option>
+</select>
+</div>
+</section>
+
+<section id="game" class="hidden">
+<button class="back" onclick="goHome()">← Zurück zum Menü</button>
+
+<div id="blitzLabel" class="blitzlabel hidden">⚡ BLITZMODUS – +2 / −1 Punkte</div>
+
+<div class="stats">
+<span id="round">Aufgabe 1 von 10</span>
+<span id="score">⭐ 0 Punkte</span>
+</div>
+
+<div id="timer" class="timer hidden">⏱️ 3,0</div>
+
+<div class="stars">🌈 ⭐ 🌈</div>
+<div class="question" id="question">5 + 3 = ?</div>
+
+<input id="answer" type="number" placeholder="Deine Antwort" inputmode="numeric">
+
+<button class="mainbtn" id="gameButton" onclick="checkAnswer()">Antwort prüfen ✨</button>
+<div class="feedback" id="feedback"></div>
+</section>
+
+<section id="result" class="hidden">
+<div class="logo">🏆</div>
+<h2>Super gemacht!</h2>
+<p id="finalScore" style="font-size:23px;font-weight:bold"></p>
+<p id="totalScore" style="font-weight:bold;color:#6546c7"></p>
+<div id="reward" class="stars"></div>
+<p>Du bist ein echter ZahlenZauberer! 🪄</p>
+<button class="mainbtn" onclick="goHome()">Noch einmal spielen</button>
+<button class="smallbtn" onclick="openRanking()">🏆 Rangliste ansehen</button>
+</section>
+
+<section id="ranking" class="hidden">
+<button class="back" onclick="goHome()">← Zurück zum Menü</button>
+<h2>🏆 Die große Rangliste</h2>
+<p class="hint">Die besten ZahlenZauberer aus allen Geräten!</p>
+<div id="rankingList">Rangliste wird geladen …</div>
+<button class="mainbtn" onclick="openRanking()">🔄 Aktualisieren</button>
+</section>
+
+<footer>💜 ZahlenZauber – Rechnen macht Spaß! 💜</footer>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// Trage hier deine Projekt-URL und deinen Publishable Key ein.
-// Niemals den Secret Key oder das Datenbankpasswort hier eintragen.
+// Supabase-Verbindung
 const SUPABASE_URL = "https://yodjwilixmowxlxivhsa.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_HrLjAc0X0LUiWL78nxqj4w_0ZP9kGXm";
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
-let currentUser=null,playerName="",totalPoints=0,operation="+",a=0,b=0,correct=0,task=0,points=0,limit=10,answered=false;
+let currentUser=null,playerName="",totalPoints=0;
+let operation="+",a=0,b=0,correct=0,task=0,points=0,limit=10;
+let answered=false,blitzMode=false,correctCount=0;
+let timerInterval=null,timeLeft=3;
 const total=10;
-function show(id){["profile","home","game","result","ranking"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
-function badge(){document.getElementById("playerBadge").textContent=playerName?"🧙 "+playerName+" · ⭐ "+totalPoints:"Spieler"}
+
+function show(id){
+ ["profile","home","game","result","ranking"].forEach(x=>
+  document.getElementById(x).classList.add("hidden")
+ );
+ document.getElementById(id).classList.remove("hidden");
+}
+
+function badge(){
+ document.getElementById("playerBadge").textContent=
+  playerName?"🧙 "+playerName+" · ⭐ "+totalPoints:"Spieler";
+}
+
 async function initializeApp(){
- if(SUPABASE_URL.includes("DEINE_")||SUPABASE_PUBLISHABLE_KEY.includes("DEIN_")){show("profile");document.getElementById("profileFeedback").textContent="Bitte zuerst Project URL und Publishable Key im Code eintragen.";return}
  try{
-  let {data,error}=await db.auth.getSession();if(error)throw error;
-  if(!data.session){let r=await db.auth.signInAnonymously();if(r.error)throw r.error;currentUser=r.data.user}else currentUser=data.session.user;
+  let {data,error}=await db.auth.getSession();
+  if(error)throw error;
+
+  if(!data.session){
+   let r=await db.auth.signInAnonymously();
+   if(r.error)throw r.error;
+   currentUser=r.data.user;
+  }else{
+   currentUser=data.session.user;
+  }
+
   await loadPlayer();
- }catch(e){show("profile");document.getElementById("profileFeedback").textContent="Verbindung fehlgeschlagen: "+e.message}
+ }catch(e){
+  show("profile");
+  document.getElementById("profileFeedback").textContent=
+   "Verbindung fehlgeschlagen: "+e.message;
+ }
 }
+
 async function loadPlayer(){
- let {data,error}=await db.from("leaderboard").select("nickname,points").eq("user_id",currentUser.id).maybeSingle();
- if(error){show("profile");document.getElementById("profileFeedback").textContent="Fehler beim Laden: "+error.message;return}
- if(!data){badge();show("profile");return}
- playerName=data.nickname;totalPoints=data.points;badge();show("home");
+ let {data,error}=await db.from("leaderboard")
+  .select("nickname,points")
+  .eq("user_id",currentUser.id)
+  .maybeSingle();
+
+ if(error){
+  show("profile");
+  document.getElementById("profileFeedback").textContent=
+   "Fehler beim Laden: "+error.message;
+  return;
+ }
+
+ if(!data){
+  badge();
+  show("profile");
+  return;
+ }
+
+ playerName=data.nickname;
+ totalPoints=data.points;
+ badge();
+ show("home");
 }
+
 async function registerPlayer(){
- let nickname=document.getElementById("nickname").value.trim().replace(/\s+/g," "),f=document.getElementById("profileFeedback");
- if(nickname.length<2||nickname.length>20){f.textContent="Der Name muss 2 bis 20 Zeichen haben.";return}
- if(!/^[\p{L}\p{N}_ -]+$/u.test(nickname)){f.textContent="Bitte nur Buchstaben, Zahlen, Leerzeichen, _ oder - verwenden.";return}
+ let nickname=document.getElementById("nickname").value.trim().replace(/\s+/g," ");
+ let f=document.getElementById("profileFeedback");
+
+ if(nickname.length<2||nickname.length>20){
+  f.textContent="Der Name muss 2 bis 20 Zeichen haben.";
+  return;
+ }
+
+ if(!/^[\p{L}\p{N}_ -]+$/u.test(nickname)){
+  f.textContent="Bitte nur Buchstaben, Zahlen, Leerzeichen, _ oder - verwenden.";
+  return;
+ }
+
  f.textContent="Spieler wird angelegt …";
- let {data,error}=await db.from("leaderboard").insert({user_id:currentUser.id,nickname,points:0}).select("nickname,points").single();
- if(error){f.textContent=error.code==="23505"?"Name schon vergeben. Bitte wähle einen anderen.":"Fehler: "+error.message;return}
- playerName=data.nickname;totalPoints=data.points;badge();show("home");
+
+ let {data,error}=await db.from("leaderboard")
+  .insert({user_id:currentUser.id,nickname,points:0})
+  .select("nickname,points")
+  .single();
+
+ if(error){
+  f.textContent=error.code==="23505"
+   ?"Name schon vergeben. Bitte wähle einen anderen."
+   :"Fehler: "+error.message;
+  return;
+ }
+
+ playerName=data.nickname;
+ totalPoints=data.points;
+ badge();
+ show("home");
 }
-function random(min,max){return Math.floor(Math.random()*(max-min+1))+min}
-function start(op){if(!playerName){show("profile");return}operation=op;limit=Number(document.getElementById("level").value);task=0;points=0;show("game");newTask()}
+
+function random(min,max){
+ return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function stopTimer(){
+ if(timerInterval!==null){
+  clearInterval(timerInterval);
+  timerInterval=null;
+ }
+}
+
+function start(op){
+ if(!playerName){show("profile");return}
+
+ stopTimer();
+ blitzMode=false;
+ operation=op;
+ limit=Number(document.getElementById("level").value);
+ task=0;
+ points=0;
+ correctCount=0;
+
+ document.getElementById("timer").classList.add("hidden");
+ document.getElementById("blitzLabel").classList.add("hidden");
+
+ show("game");
+ newTask();
+}
+
+function startBlitz(){
+ if(!playerName){show("profile");return}
+
+ stopTimer();
+ blitzMode=true;
+ operation="mixed";
+ limit=Number(document.getElementById("level").value);
+ task=0;
+ points=0;
+ correctCount=0;
+
+ document.getElementById("timer").classList.remove("hidden");
+ document.getElementById("blitzLabel").classList.remove("hidden");
+
+ show("game");
+ newTask();
+}
+
+function makeQuestion(){
+ if(operation==="mixed"){
+  operation=["+","-","*","/"][random(0,3)];
+ }
+
+ if(operation==="+"){
+  a=random(0,limit);
+  b=random(0,limit);
+  correct=a+b;
+ }else if(operation==="-"){
+  a=random(0,limit);
+  b=random(0,a);
+  correct=a-b;
+ }else if(operation==="*"){
+  a=random(1,limit);
+  b=random(1,Math.max(1,Math.floor(limit/a)));
+  correct=a*b;
+ }else{
+  b=random(1,limit);
+  correct=random(1,Math.max(1,Math.floor(limit/b)));
+  a=b*correct;
+ }
+}
+
 function newTask(){
- task++;if(task>total){finish();return}
- if(operation==="+"){a=random(0,limit);b=random(0,limit);correct=a+b}
- else if(operation==="-"){a=random(0,limit);b=random(0,a);correct=a-b}
- else if(operation==="*"){a=random(1,limit);b=random(1,Math.max(1,Math.floor(limit/a)));correct=a*b}
- else{b=random(1,limit);correct=random(1,Math.max(1,Math.floor(limit/b)));a=b*correct}
+ stopTimer();
+
+ task++;
+ if(task>total){
+  finish();
+  return;
+ }
+
+ if(blitzMode){
+  operation="mixed";
+ }
+
+ makeQuestion();
+
  let symbol=operation==="*"?"×":operation==="/"?"÷":operation;
- document.getElementById("question").textContent=a+" "+symbol+" "+b+" = ?";
- document.getElementById("round").textContent="Aufgabe "+task+" von "+total;
- document.getElementById("score").textContent="⭐ "+points+" Punkte";
- document.getElementById("feedback").textContent="";document.getElementById("answer").value="";
- answered=false;let btn=document.getElementById("gameButton");btn.textContent="Antwort prüfen ✨";btn.onclick=checkAnswer;document.getElementById("answer").focus();
+
+ document.getElementById("question").textContent=
+  a+" "+symbol+" "+b+" = ?";
+
+ document.getElementById("round").textContent=
+  "Aufgabe "+task+" von "+total;
+
+ document.getElementById("score").textContent=
+  "⭐ "+points+" Punkte";
+
+ document.getElementById("feedback").textContent="";
+ document.getElementById("answer").value="";
+
+ answered=false;
+
+ let btn=document.getElementById("gameButton");
+ btn.disabled=false;
+ btn.textContent="Antwort prüfen ✨";
+ btn.onclick=checkAnswer;
+
+ if(blitzMode){
+  startTimer();
+ }else{
+  document.getElementById("timer").classList.add("hidden");
+ }
+
+ document.getElementById("answer").focus();
 }
+
+function startTimer(){
+ stopTimer();
+ timeLeft=3;
+
+ const display=document.getElementById("timer");
+ display.classList.remove("hidden");
+ display.textContent="⏱️ 3,0 Sekunden";
+
+ const startTime=Date.now();
+
+ timerInterval=setInterval(()=>{
+  let elapsed=(Date.now()-startTime)/1000;
+  timeLeft=Math.max(0,3-elapsed);
+
+  display.textContent="⏱️ "+timeLeft.toFixed(1).replace(".",",")+" Sekunden";
+
+  if(timeLeft<=0){
+   stopTimer();
+   resolveAnswer(false,true);
+  }
+ },50);
+}
+
+async function savePoints(delta){
+ let {data,error}=await db.rpc("award_points",{p_delta:delta});
+
+ if(error)throw error;
+
+ totalPoints=data;
+ badge();
+}
+
 async function checkAnswer(){
- if(answered)return;let field=document.getElementById("answer"),f=document.getElementById("feedback");
- if(field.value.trim()===""){f.textContent="Gib zuerst eine Antwort ein! 😊";return}
+ if(answered)return;
+
+ let field=document.getElementById("answer");
+ let f=document.getElementById("feedback");
+
+ if(field.value.trim()===""){
+  f.textContent="Gib zuerst eine Antwort ein! 😊";
+  return;
+ }
+
+ let isCorrect=Number(field.value)===correct;
+
+ await resolveAnswer(isCorrect,false);
+}
+
+async function resolveAnswer(isCorrect,timedOut){
+ if(answered)return;
+
  answered=true;
- if(Number(field.value)===correct){
-  f.textContent="🎉 Richtig! Punkt wird gespeichert …";f.style.color="#20a66b";
-  let {data,error}=await db.rpc("award_point");
-  if(error){f.textContent="Richtig, aber Speichern fehlgeschlagen: "+error.message;f.style.color="#e87548";answered=false;return}
-  points++;totalPoints=data;badge();f.textContent="🎉 Richtig! +1 Punkt für dich!";
- }else{f.textContent="😊 Fast! Richtig wäre "+correct+".";f.style.color="#e87548"}
+ stopTimer();
+
+ let f=document.getElementById("feedback");
+ let btn=document.getElementById("gameButton");
+ btn.disabled=true;
+
+ let delta=0;
+
+ if(blitzMode){
+  delta=isCorrect?2:-1;
+ }else{
+  delta=isCorrect?1:0;
+ }
+
+ if(isCorrect)correctCount++;
+
+ if(isCorrect){
+  f.textContent="🎉 Richtig!";
+  f.style.color="#20a66b";
+ }else if(timedOut){
+  f.textContent="⏰ Zeit abgelaufen! Richtig wäre "+correct+". −1 Punkt.";
+  f.style.color="#e87548";
+ }else{
+  f.textContent="😊 Falsch! Richtig wäre "+correct+". "+(blitzMode?"−1 Punkt.":"");
+  f.style.color="#e87548";
+ }
+
+ if(delta!==0){
+  try{
+   await savePoints(delta);
+   points+=delta;
+
+   if(blitzMode){
+    f.textContent+=(delta>0?" +2 Punkte!":"");
+   }else{
+    f.textContent+=" +1 Punkt!";
+   }
+  }catch(e){
+   f.textContent="Fehler beim Speichern: "+e.message;
+   answered=false;
+   btn.disabled=false;
+   return;
+  }
+ }
+
  document.getElementById("score").textContent="⭐ "+points+" Punkte";
- let btn=document.getElementById("gameButton");btn.textContent=task===total?"Ergebnis ansehen 🏆":"Nächste Aufgabe ➜";btn.onclick=nextTask;
+
+ btn.disabled=false;
+ btn.textContent=task===total?"Ergebnis ansehen 🏆":"Nächste Aufgabe ➜";
+ btn.onclick=nextTask;
 }
-function nextTask(){newTask()}
-function finish(){show("result");document.getElementById("finalScore").textContent="Du hast "+points+" von "+total+" Aufgaben richtig!";document.getElementById("totalScore").textContent="🌟 Gesamtpunktestand: "+totalPoints+" Punkte";document.getElementById("reward").textContent=points>=8?"⭐⭐⭐⭐⭐":points>=5?"⭐⭐⭐":"⭐"}
+
+function nextTask(){
+ newTask();
+}
+
+function finish(){
+ stopTimer();
+ show("result");
+
+ document.getElementById("finalScore").textContent=
+  blitzMode
+   ?"⚡ Blitzmodus: "+points+" Punkte ("+correctCount+" richtige Antworten)"
+   :"Du hast "+correctCount+" von "+total+" Aufgaben richtig!";
+
+ document.getElementById("totalScore").textContent=
+  "🌟 Gesamtpunktestand: "+totalPoints+" Punkte";
+
+ document.getElementById("reward").textContent=
+  correctCount>=8?"⭐⭐⭐⭐⭐":
+  correctCount>=5?"⭐⭐⭐":"⭐";
+}
+
 async function openRanking(){
- show("ranking");let box=document.getElementById("rankingList");box.textContent="Rangliste wird geladen …";
- let {data,error}=await db.from("leaderboard").select("nickname,points").order("points",{ascending:false}).order("nickname",{ascending:true}).limit(50);
- if(error){box.textContent="Fehler: "+error.message;return}if(!data.length){box.textContent="Noch keine Spieler. Sei der Erste! 🌟";return}
- box.innerHTML="";data.forEach((p,i)=>{let row=document.createElement("div");row.className="rankrow";let n=document.createElement("span");n.className="rankname";n.textContent=(i===0?"🥇":i===1?"🥈":i===2?"🥉":(i+1)+".")+" "+p.nickname;let s=document.createElement("span");s.className="rankpoints";s.textContent=p.points+" ⭐";row.append(n,s);box.append(row)})
+ stopTimer();
+ show("ranking");
+
+ let box=document.getElementById("rankingList");
+ box.textContent="Rangliste wird geladen …";
+
+ let {data,error}=await db.from("leaderboard")
+  .select("nickname,points")
+  .order("points",{ascending:false})
+  .order("nickname",{ascending:true})
+  .limit(50);
+
+ if(error){
+  box.textContent="Fehler: "+error.message;
+  return;
+ }
+
+ if(!data.length){
+  box.textContent="Noch keine Spieler. Sei der Erste! 🌟";
+  return;
+ }
+
+ box.innerHTML="";
+
+ data.forEach((p,i)=>{
+  let row=document.createElement("div");
+  row.className="rankrow";
+
+  let n=document.createElement("span");
+  n.className="rankname";
+  n.textContent=(i===0?"🥇":i===1?"🥈":i===2?"🥉":(i+1)+".")+" "+p.nickname;
+
+  let s=document.createElement("span");
+  s.className="rankpoints";
+  s.textContent=p.points+" ⭐";
+
+  row.append(n,s);
+  box.append(row);
+ });
 }
-function goHome(){show("home")}
-document.getElementById("answer").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("gameButton").click()});
+
+function goHome(){
+ stopTimer();
+ show("home");
+}
+
+document.getElementById("answer").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  document.getElementById("gameButton").click();
+ }
+});
+
 initializeApp();
-</script></body></html>
+</script>
+</body>
+</html>
