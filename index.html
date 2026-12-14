@@ -10,7 +10,6 @@
 <link rel="icon" href="/zahlenzauber/icon.png">
 <link rel="apple-touch-icon" href="/zahlenzauber/icon.png">
 <title>ZahlenZauber</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:"Trebuchet MS",Arial,sans-serif;background:linear-gradient(135deg,#83e8ff,#c9a7ff,#ffb9d5);color:#38265f;padding:22px 14px}
@@ -52,13 +51,11 @@ footer{font-size:13px;margin-top:22px}
 @media(max-width:390px){h1{font-size:30px}.app{padding:18px}.tile{font-size:17px}}
 </style>
 </head>
-
 <body>
 <main class="app">
 <div class="logo">🪄✨</div>
 <h1>ZahlenZauber</h1>
 <p class="subtitle">Dein Abenteuer in der Welt der Mathematik!</p>
-
 <div>
 <button class="smallbtn" onclick="openRanking()">🏆 Rangliste</button>
 <button class="smallbtn" onclick="openAchievements()">🏅 Meine Erfolge</button>
@@ -78,19 +75,16 @@ footer{font-size:13px;margin-top:22px}
 
 <section id="home" class="hidden">
 <h2>🌟 Was möchtest du üben?</h2>
-
 <div class="grid">
 <button class="tile add" onclick="start('+')"><span>➕</span>Plus</button>
 <button class="tile sub" onclick="start('-')"><span>➖</span>Minus</button>
 <button class="tile mul" onclick="start('*')"><span>✖️</span>Mal</button>
 <button class="tile div" onclick="start('/')"><span>➗</span>Geteilt</button>
 </div>
-
 <button class="tile blitz" onclick="startBlitz()">
 <span>⚡</span>BLITZMODUS
 <br><small>3 Sekunden pro Aufgabe · Doppelte Punkte</small>
 </button>
-
 <div class="panel">
 <h2>🎯 Schwierigkeitsstufe</h2>
 <select id="level">
@@ -103,21 +97,15 @@ footer{font-size:13px;margin-top:22px}
 
 <section id="game" class="hidden">
 <button class="back" onclick="goHome()">← Zurück zum Menü</button>
-
 <div id="blitzLabel" class="blitzlabel hidden">⚡ BLITZMODUS – +2 / −1 Punkte</div>
-
 <div class="stats">
 <span id="round">Aufgabe 1 von 10</span>
 <span id="score">⭐ 0 Punkte</span>
 </div>
-
 <div id="timer" class="timer hidden">⏱️ 3,0</div>
-
 <div class="stars">🌈 ⭐ 🌈</div>
 <div class="question" id="question">5 + 3 = ?</div>
-
 <input id="answer" type="number" placeholder="Deine Antwort" inputmode="numeric">
-
 <button class="mainbtn" id="gameButton" onclick="checkAnswer()">Antwort prüfen ✨</button>
 <div class="feedback" id="feedback"></div>
 </section>
@@ -148,13 +136,11 @@ footer{font-size:13px;margin-top:22px}
 <div id="rankingList">Rangliste wird geladen …</div>
 <button class="mainbtn" onclick="openRanking()">🔄 Aktualisieren</button>
 </section>
-
 <footer>💜 ZahlenZauber – Rechnen macht Spaß! 💜</footer>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// Supabase-Verbindung
 const SUPABASE_URL = "https://yodjwilixmowxlxivhsa.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_HrLjAc0X0LUiWL78nxqj4w_0ZP9kGXm";
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
@@ -184,7 +170,6 @@ async function initializeApp(){
  try{
   let {data,error}=await db.auth.getSession();
   if(error)throw error;
-
   if(!data.session){
    let r=await db.auth.signInAnonymously();
    if(r.error)throw r.error;
@@ -192,34 +177,27 @@ async function initializeApp(){
   }else{
    currentUser=data.session.user;
   }
-
   await loadPlayer();
  }catch(e){
   show("profile");
-  document.getElementById("profileFeedback").textContent=
-   "Verbindung fehlgeschlagen: "+e.message;
+  document.getElementById("profileFeedback").textContent="Verbindung fehlgeschlagen: "+e.message;
  }
 }
 
 async function loadPlayer(){
  let {data,error}=await db.from("leaderboard")
   .select("nickname,points,total_correct,plus_correct,minus_correct,multiply_correct,divide_correct,blitz_correct,streak_current,streak_best,total_rounds,perfect_rounds,blitz_rounds,perfect_blitz_rounds")
-  .eq("user_id",currentUser.id)
-  .maybeSingle();
-
+  .eq("user_id",currentUser.id).maybeSingle();
  if(error){
   show("profile");
-  document.getElementById("profileFeedback").textContent=
-   "Fehler beim Laden: "+error.message;
+  document.getElementById("profileFeedback").textContent="Fehler beim Laden: "+error.message;
   return;
  }
-
  if(!data){
   badge();
   show("profile");
   return;
  }
-
  playerName=data.nickname;
  totalPoints=data.points;
  currentStats=data;
@@ -231,31 +209,23 @@ async function loadPlayer(){
 async function registerPlayer(){
  let nickname=document.getElementById("nickname").value.trim().replace(/\s+/g," ");
  let f=document.getElementById("profileFeedback");
-
  if(nickname.length<2||nickname.length>20){
   f.textContent="Der Name muss 2 bis 20 Zeichen haben.";
   return;
  }
-
  if(!/^[\p{L}\p{N}_ -]+$/u.test(nickname)){
   f.textContent="Bitte nur Buchstaben, Zahlen, Leerzeichen, _ oder - verwenden.";
   return;
  }
-
  f.textContent="Spieler wird angelegt …";
-
  let {data,error}=await db.from("leaderboard")
   .insert({user_id:currentUser.id,nickname,points:0})
   .select("nickname,points,total_correct,plus_correct,minus_correct,multiply_correct,divide_correct,blitz_correct,streak_current,streak_best,total_rounds,perfect_rounds,blitz_rounds,perfect_blitz_rounds")
   .single();
-
  if(error){
-  f.textContent=error.code==="23505"
-   ?"Name schon vergeben. Bitte wähle einen anderen."
-   :"Fehler: "+error.message;
+  f.textContent=error.code==="23505"?"Name schon vergeben. Bitte wähle einen anderen.":"Fehler: "+error.message;
   return;
  }
-
  playerName=data.nickname;
  totalPoints=data.points;
  currentStats=data;
@@ -277,7 +247,6 @@ function stopTimer(){
 
 function start(op){
  if(!playerName){show("profile");return}
-
  stopTimer();
  blitzMode=false;
  operation=op;
@@ -286,17 +255,14 @@ function start(op){
  points=0;
  correctCount=0;
  roundCorrectByOp={"+":0,"-":0,"*":0,"/":0};
-
  document.getElementById("timer").classList.add("hidden");
  document.getElementById("blitzLabel").classList.add("hidden");
-
  show("game");
  newTask();
 }
 
 function startBlitz(){
  if(!playerName){show("profile");return}
-
  stopTimer();
  blitzMode=true;
  operation="mixed";
@@ -305,26 +271,24 @@ function startBlitz(){
  points=0;
  correctCount=0;
  roundCorrectByOp={"+":0,"-":0,"*":0,"/":0};
-
  document.getElementById("timer").classList.remove("hidden");
  document.getElementById("blitzLabel").classList.remove("hidden");
-
  show("game");
  newTask();
 }
 
+// Neue Aufgaben: keine 0 als Zahl und kein 0-Ergebnis
 function makeQuestion(){
  if(operation==="mixed"){
   operation=["+","-","*","/"][random(0,3)];
  }
-
  if(operation==="+"){
-  a=random(0,limit);
-  b=random(0,limit);
+  a=random(1,limit);
+  b=random(1,limit);
   correct=a+b;
  }else if(operation==="-"){
-  a=random(0,limit);
-  b=random(0,a);
+  a=random(2,limit);
+  b=random(1,a-1);
   correct=a-b;
  }else if(operation==="*"){
   a=random(1,limit);
@@ -339,65 +303,40 @@ function makeQuestion(){
 
 function newTask(){
  stopTimer();
-
  task++;
  if(task>total){
   finish();
   return;
  }
-
- if(blitzMode){
-  operation="mixed";
- }
-
+ if(blitzMode)operation="mixed";
  makeQuestion();
-
  let symbol=operation==="*"?"×":operation==="/"?"÷":operation;
-
- document.getElementById("question").textContent=
-  a+" "+symbol+" "+b+" = ?";
-
- document.getElementById("round").textContent=
-  "Aufgabe "+task+" von "+total;
-
- document.getElementById("score").textContent=
-  "⭐ "+points+" Punkte";
-
+ document.getElementById("question").textContent=a+" "+symbol+" "+b+" = ?";
+ document.getElementById("round").textContent="Aufgabe "+task+" von "+total;
+ document.getElementById("score").textContent="⭐ "+points+" Punkte";
  document.getElementById("feedback").textContent="";
  document.getElementById("answer").value="";
-
  answered=false;
-
  let btn=document.getElementById("gameButton");
  btn.disabled=false;
  btn.textContent="Antwort prüfen ✨";
  btn.onclick=checkAnswer;
-
- if(blitzMode){
-  startTimer();
- }else{
-  document.getElementById("timer").classList.add("hidden");
- }
-
+ if(blitzMode)startTimer();
+ else document.getElementById("timer").classList.add("hidden");
  document.getElementById("answer").focus();
 }
 
 function startTimer(){
  stopTimer();
  timeLeft=3;
-
  const display=document.getElementById("timer");
  display.classList.remove("hidden");
  display.textContent="⏱️ 3,0 Sekunden";
-
  const startTime=Date.now();
-
  timerInterval=setInterval(()=>{
   let elapsed=(Date.now()-startTime)/1000;
   timeLeft=Math.max(0,3-elapsed);
-
   display.textContent="⏱️ "+timeLeft.toFixed(1).replace(".",",")+" Sekunden";
-
   if(timeLeft<=0){
    stopTimer();
    resolveAnswer(false,true);
@@ -406,7 +345,6 @@ function startTimer(){
 }
 
 const achievementDefinitions = [
- // 1-15 Allgemein
  {id:1,category:"🌟 Allgemeine Erfolge",icon:"✨",name:"Der erste Zauber",desc:"1 richtige Antwort",key:"total_correct",goal:1},
  {id:2,category:"🌟 Allgemeine Erfolge",icon:"🌱",name:"Warmgerechnet",desc:"10 richtige Antworten",key:"total_correct",goal:10},
  {id:3,category:"🌟 Allgemeine Erfolge",icon:"🔢",name:"Zahlen-Sammler",desc:"25 richtige Antworten",key:"total_correct",goal:25},
@@ -423,7 +361,6 @@ const achievementDefinitions = [
  {id:14,category:"🌟 Allgemeine Erfolge",icon:"💎",name:"Doppelter Erfolg",desc:"2 perfekte Runden",key:"perfect_rounds",goal:2},
  {id:15,category:"🌟 Allgemeine Erfolge",icon:"🏆",name:"ZahlenZauber-Legende",desc:"10 perfekte Runden",key:"perfect_rounds",goal:10},
 
- // 16-30 Plus
  {id:16,category:"➕ Plus-Rechnen",icon:"➕",name:"Plus-Anfänger",desc:"5 Plusaufgaben richtig",key:"plus_correct",goal:5},
  {id:17,category:"➕ Plus-Rechnen",icon:"🍀",name:"Plus-Fan",desc:"10 Plusaufgaben richtig",key:"plus_correct",goal:10},
  {id:18,category:"➕ Plus-Rechnen",icon:"🌟",name:"Plus-Talent",desc:"25 Plusaufgaben richtig",key:"plus_correct",goal:25},
@@ -435,12 +372,11 @@ const achievementDefinitions = [
  {id:24,category:"➕ Plus-Rechnen",icon:"💯",name:"Plus-Ausdauer",desc:"50 Plusaufgaben richtig",key:"plus_correct",goal:50},
  {id:25,category:"➕ Plus-Rechnen",icon:"🦉",name:"Plus-Champion",desc:"100 Plusaufgaben richtig",key:"plus_correct",goal:100},
  {id:26,category:"➕ Plus-Rechnen",icon:"⚡",name:"Plus-Blitz",desc:"10 Plusaufgaben richtig",key:"plus_correct",goal:10},
- {id:27,category:"➕ Plus-Rechnen",icon:"🔥",name:"Plus-Serie",desc:"10 richtige Antworten hintereinander (alle Modi)",key:"streak_best",goal:10},
+ {id:27,category:"➕ Plus-Rechnen",icon:"🔥",name:"Plus-Serie",desc:"10 richtige Antworten hintereinander",key:"streak_best",goal:10},
  {id:28,category:"➕ Plus-Rechnen",icon:"🏃",name:"Plus-Marathon",desc:"250 Plusaufgaben richtig",key:"plus_correct",goal:250},
  {id:29,category:"➕ Plus-Rechnen",icon:"👑",name:"Plus-König",desc:"500 Plusaufgaben richtig",key:"plus_correct",goal:500},
  {id:30,category:"➕ Plus-Rechnen",icon:"🌌",name:"Plus-Gott",desc:"1.000 Plusaufgaben richtig",key:"plus_correct",goal:1000},
 
- // 31-45 Minus
  {id:31,category:"➖ Minus-Rechnen",icon:"➖",name:"Minus-Anfänger",desc:"5 Minusaufgaben richtig",key:"minus_correct",goal:5},
  {id:32,category:"➖ Minus-Rechnen",icon:"🍀",name:"Minus-Fan",desc:"10 Minusaufgaben richtig",key:"minus_correct",goal:10},
  {id:33,category:"➖ Minus-Rechnen",icon:"🌟",name:"Minus-Talent",desc:"25 Minusaufgaben richtig",key:"minus_correct",goal:25},
@@ -452,12 +388,11 @@ const achievementDefinitions = [
  {id:39,category:"➖ Minus-Rechnen",icon:"💯",name:"Minus-Ausdauer",desc:"100 Minusaufgaben richtig",key:"minus_correct",goal:100},
  {id:40,category:"➖ Minus-Rechnen",icon:"🦉",name:"Minus-Champion",desc:"250 Minusaufgaben richtig",key:"minus_correct",goal:250},
  {id:41,category:"➖ Minus-Rechnen",icon:"⚡",name:"Minus-Blitz",desc:"10 Minusaufgaben richtig",key:"minus_correct",goal:10},
- {id:42,category:"➖ Minus-Rechnen",icon:"🔥",name:"Minus-Serie",desc:"10 richtige Antworten hintereinander (alle Modi)",key:"streak_best",goal:10},
+ {id:42,category:"➖ Minus-Rechnen",icon:"🔥",name:"Minus-Serie",desc:"10 richtige Antworten hintereinander",key:"streak_best",goal:10},
  {id:43,category:"➖ Minus-Rechnen",icon:"🏃",name:"Minus-Marathon",desc:"500 Minusaufgaben richtig",key:"minus_correct",goal:500},
  {id:44,category:"➖ Minus-Rechnen",icon:"👑",name:"Minus-König",desc:"750 Minusaufgaben richtig",key:"minus_correct",goal:750},
  {id:45,category:"➖ Minus-Rechnen",icon:"🌌",name:"Minus-Gott",desc:"1.000 Minusaufgaben richtig",key:"minus_correct",goal:1000},
 
- // 46-60 Mal
  {id:46,category:"✖️ Mal-Rechnen",icon:"✖️",name:"Mal-Anfänger",desc:"5 Malaufgaben richtig",key:"multiply_correct",goal:5},
  {id:47,category:"✖️ Mal-Rechnen",icon:"🍀",name:"Einmaleins-Fan",desc:"10 Malaufgaben richtig",key:"multiply_correct",goal:10},
  {id:48,category:"✖️ Mal-Rechnen",icon:"🌟",name:"Mal-Talent",desc:"25 Malaufgaben richtig",key:"multiply_correct",goal:25},
@@ -469,12 +404,11 @@ const achievementDefinitions = [
  {id:54,category:"✖️ Mal-Rechnen",icon:"🔟",name:"Mal-Ausdauer",desc:"100 Malaufgaben richtig",key:"multiply_correct",goal:100},
  {id:55,category:"✖️ Mal-Rechnen",icon:"📚",name:"Mal-Champion",desc:"250 Malaufgaben richtig",key:"multiply_correct",goal:250},
  {id:56,category:"✖️ Mal-Rechnen",icon:"⚡",name:"Mal-Blitz",desc:"10 Malaufgaben richtig",key:"multiply_correct",goal:10},
- {id:57,category:"✖️ Mal-Rechnen",icon:"🔥",name:"Mal-Serie",desc:"10 richtige Antworten hintereinander (alle Modi)",key:"streak_best",goal:10},
+ {id:57,category:"✖️ Mal-Rechnen",icon:"🔥",name:"Mal-Serie",desc:"10 richtige Antworten hintereinander",key:"streak_best",goal:10},
  {id:58,category:"✖️ Mal-Rechnen",icon:"🏃",name:"Mal-Marathon",desc:"500 Malaufgaben richtig",key:"multiply_correct",goal:500},
  {id:59,category:"✖️ Mal-Rechnen",icon:"👑",name:"Mal-König",desc:"750 Malaufgaben richtig",key:"multiply_correct",goal:750},
  {id:60,category:"✖️ Mal-Rechnen",icon:"🌌",name:"Mal-Gott",desc:"1.000 Malaufgaben richtig",key:"multiply_correct",goal:1000},
 
- // 61-75 Geteilt
  {id:61,category:"➗ Geteilt-Rechnen",icon:"➗",name:"Teilen-Anfänger",desc:"5 Geteiltaufgaben richtig",key:"divide_correct",goal:5},
  {id:62,category:"➗ Geteilt-Rechnen",icon:"🍀",name:"Teilen-Fan",desc:"10 Geteiltaufgaben richtig",key:"divide_correct",goal:10},
  {id:63,category:"➗ Geteilt-Rechnen",icon:"🌟",name:"Teilen-Talent",desc:"25 Geteiltaufgaben richtig",key:"divide_correct",goal:25},
@@ -486,12 +420,11 @@ const achievementDefinitions = [
  {id:69,category:"➗ Geteilt-Rechnen",icon:"5️⃣",name:"Teilen-Ausdauer",desc:"100 Geteiltaufgaben richtig",key:"divide_correct",goal:100},
  {id:70,category:"➗ Geteilt-Rechnen",icon:"🔟",name:"Teilen-Champion",desc:"250 Geteiltaufgaben richtig",key:"divide_correct",goal:250},
  {id:71,category:"➗ Geteilt-Rechnen",icon:"⚡",name:"Teilen-Blitz",desc:"10 Geteiltaufgaben richtig",key:"divide_correct",goal:10},
- {id:72,category:"➗ Geteilt-Rechnen",icon:"🔥",name:"Teilen-Serie",desc:"10 richtige Antworten hintereinander (alle Modi)",key:"streak_best",goal:10},
+ {id:72,category:"➗ Geteilt-Rechnen",icon:"🔥",name:"Teilen-Serie",desc:"10 richtige Antworten hintereinander",key:"streak_best",goal:10},
  {id:73,category:"➗ Geteilt-Rechnen",icon:"🏃",name:"Teilen-Marathon",desc:"500 Geteiltaufgaben richtig",key:"divide_correct",goal:500},
  {id:74,category:"➗ Geteilt-Rechnen",icon:"👑",name:"Teilen-König",desc:"750 Geteiltaufgaben richtig",key:"divide_correct",goal:750},
  {id:75,category:"➗ Geteilt-Rechnen",icon:"🌌",name:"Teilen-Gott",desc:"1.000 Geteiltaufgaben richtig",key:"divide_correct",goal:1000},
 
- // 76-90 Blitz
  {id:76,category:"⚡ Blitzmodus",icon:"⚡",name:"Blitzstart",desc:"Erste Blitzrunde gespielt",key:"blitz_rounds",goal:1},
  {id:77,category:"⚡ Blitzmodus",icon:"🌩️",name:"Blitz-Anfänger",desc:"5 Blitzaufgaben richtig",key:"blitz_correct",goal:5},
  {id:78,category:"⚡ Blitzmodus",icon:"🍀",name:"Blitz-Fan",desc:"10 Blitzaufgaben richtig",key:"blitz_correct",goal:10},
@@ -499,8 +432,8 @@ const achievementDefinitions = [
  {id:80,category:"⚡ Blitzmodus",icon:"🧠",name:"Blitz-Profi",desc:"50 Blitzaufgaben richtig",key:"blitz_correct",goal:50},
  {id:81,category:"⚡ Blitzmodus",icon:"🏅",name:"Blitz-Meister",desc:"100 Blitzaufgaben richtig",key:"blitz_correct",goal:100},
  {id:82,category:"⚡ Blitzmodus",icon:"👑",name:"Blitz-Legende",desc:"250 Blitzaufgaben richtig",key:"blitz_correct",goal:250},
- {id:83,category:"⚡ Blitzmodus",icon:"🔥",name:"Blitz-Serie",desc:"5 richtige Antworten hintereinander (alle Modi)",key:"streak_best",goal:5},
- {id:84,category:"⚡ Blitzmodus",icon:"💥",name:"Blitz-Feuer",desc:"10 richtige Antworten hintereinander (alle Modi)",key:"streak_best",goal:10},
+ {id:83,category:"⚡ Blitzmodus",icon:"🔥",name:"Blitz-Serie",desc:"5 richtige Antworten hintereinander",key:"streak_best",goal:5},
+ {id:84,category:"⚡ Blitzmodus",icon:"💥",name:"Blitz-Feuer",desc:"10 richtige Antworten hintereinander",key:"streak_best",goal:10},
  {id:85,category:"⚡ Blitzmodus",icon:"🏃",name:"Blitz-Marathon",desc:"3 Blitzrunden gespielt",key:"blitz_rounds",goal:3},
  {id:86,category:"⚡ Blitzmodus",icon:"🚀",name:"Blitz-Dauerläufer",desc:"10 Blitzrunden gespielt",key:"blitz_rounds",goal:10},
  {id:87,category:"⚡ Blitzmodus",icon:"💎",name:"Blitz-Perfektion",desc:"Eine perfekte Blitzrunde",key:"perfect_blitz_rounds",goal:1},
@@ -508,7 +441,6 @@ const achievementDefinitions = [
  {id:89,category:"⚡ Blitzmodus",icon:"🌠",name:"Blitz-König",desc:"500 Blitzaufgaben richtig",key:"blitz_correct",goal:500},
  {id:90,category:"⚡ Blitzmodus",icon:"🌌",name:"Blitz-Gott",desc:"1.000 Blitzaufgaben richtig",key:"blitz_correct",goal:1000},
 
- // 91-100 Besondere Herausforderungen
  {id:91,category:"🔥 Besondere Herausforderungen",icon:"🌈",name:"Alles-Könner",desc:"Alle vier Rechenarten mindestens einmal richtig",key:"all_operations",goal:1},
  {id:92,category:"🔥 Besondere Herausforderungen",icon:"🔀",name:"Wechselmeister",desc:"Mindestens 5 richtige Aufgaben in jeder Rechenart",key:"all_operations_five",goal:1},
  {id:93,category:"🔥 Besondere Herausforderungen",icon:"🎯",name:"Fehlerfrei",desc:"Beste Serie von 20 richtigen Antworten",key:"streak_best",goal:20},
@@ -561,9 +493,8 @@ async function refreshAchievements(){
   }
  }
  if(newlyUnlocked.length){
-  const first=newlyUnlocked[0];
-  showAchievementToast(first);
-  if(unlockedAchievementIds.size===99 && !unlockedAchievementIds.has(100)){
+  showAchievementToast(newlyUnlocked[0]);
+  if(unlockedAchievementIds.size===99&&!unlockedAchievementIds.has(100)){
    await refreshAchievements();
   }
  }
@@ -643,37 +574,26 @@ async function openAchievements(){
 
 async function checkAnswer(){
  if(answered)return;
-
  let field=document.getElementById("answer");
  let f=document.getElementById("feedback");
-
  if(field.value.trim()===""){
   f.textContent="Gib zuerst eine Antwort ein! 😊";
   return;
  }
-
  let isCorrect=Number(field.value)===correct;
-
  await resolveAnswer(isCorrect,false);
 }
 
 async function resolveAnswer(isCorrect,timedOut){
  if(answered)return;
-
  answered=true;
  stopTimer();
-
  let f=document.getElementById("feedback");
  let btn=document.getElementById("gameButton");
  btn.disabled=true;
-
  let delta=0;
-
- if(blitzMode){
-  delta=isCorrect?2:-1;
- }else{
-  delta=isCorrect?1:0;
- }
+ if(blitzMode)delta=isCorrect?2:-1;
+ else delta=isCorrect?1:0;
 
  if(isCorrect){
   correctCount++;
@@ -710,11 +630,8 @@ async function resolveAnswer(isCorrect,timedOut){
   currentStats=statsResult.data;
   await refreshAchievements();
 
-  if(blitzMode){
-   f.textContent+=(delta>0?" +2 Punkte!": " −1 Punkt!");
-  }else if(isCorrect){
-   f.textContent+=" +1 Punkt!";
-  }
+  if(blitzMode)f.textContent+=(delta>0?" +2 Punkte!":" −1 Punkt!");
+  else if(isCorrect)f.textContent+=" +1 Punkt!";
  }catch(e){
   f.textContent="Fehler beim Speichern: "+e.message;
   answered=false;
@@ -723,7 +640,6 @@ async function resolveAnswer(isCorrect,timedOut){
  }
 
  document.getElementById("score").textContent="⭐ "+points+" Punkte";
-
  btn.disabled=false;
  btn.textContent=task===total?"Ergebnis ansehen 🏆":"Nächste Aufgabe ➜";
  btn.onclick=nextTask;
@@ -736,7 +652,6 @@ function nextTask(){
 async function finish(){
  stopTimer();
  show("result");
-
  try{
   const perfect=correctCount===total;
   const {error}=await db.rpc("record_round",{
@@ -758,10 +673,8 @@ async function finish(){
   blitzMode
    ?"⚡ Blitzmodus: "+points+" Punkte ("+correctCount+" richtige Antworten)"
    :"Du hast "+correctCount+" von "+total+" Aufgaben richtig!";
-
  document.getElementById("totalScore").textContent=
   "🌟 Gesamtpunktestand: "+totalPoints+" Punkte";
-
  document.getElementById("reward").textContent=
   correctCount>=8?"⭐⭐⭐⭐⭐":
   correctCount>=5?"⭐⭐⭐":"⭐";
@@ -770,40 +683,31 @@ async function finish(){
 async function openRanking(){
  stopTimer();
  show("ranking");
-
  let box=document.getElementById("rankingList");
  box.textContent="Rangliste wird geladen …";
-
  let {data,error}=await db.from("leaderboard")
   .select("nickname,points")
   .order("points",{ascending:false})
   .order("nickname",{ascending:true})
   .limit(50);
-
  if(error){
   box.textContent="Fehler: "+error.message;
   return;
  }
-
  if(!data.length){
   box.textContent="Noch keine Spieler. Sei der Erste! 🌟";
   return;
  }
-
  box.innerHTML="";
-
  data.forEach((p,i)=>{
   let row=document.createElement("div");
   row.className="rankrow";
-
   let n=document.createElement("span");
   n.className="rankname";
   n.textContent=(i===0?"🥇":i===1?"🥈":i===2?"🥉":(i+1)+".")+" "+p.nickname;
-
   let s=document.createElement("span");
   s.className="rankpoints";
   s.textContent=p.points+" ⭐";
-
   row.append(n,s);
   box.append(row);
  });
@@ -815,9 +719,7 @@ function goHome(){
 }
 
 document.getElementById("answer").addEventListener("keydown",e=>{
- if(e.key==="Enter"){
-  document.getElementById("gameButton").click();
- }
+ if(e.key==="Enter")document.getElementById("gameButton").click();
 });
 
 initializeApp();
