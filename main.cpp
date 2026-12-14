@@ -21,8 +21,8 @@ mt19937 generator(zufall());
 void ueberschrift() {
     cout << BLAU;
     cout << "\n====================================\n";
-    cout << "          ZAUBERZAHLEN\n";
-    cout << "   Dein Abenteuer in der Mathematik\n";
+    cout << "             ZAHLENZAUBER\n";
+    cout << "     Dein Abenteuer in der Mathematik\n";
     cout << "====================================\n";
     cout << RESET;
 }
@@ -99,15 +99,33 @@ void training(string name, char rechenart, int grenze) {
 
         int zahl1, zahl2, ergebnis;
 
+        // Addition
         if (rechenart == '+') {
             zahl1 = zufallszahl(0, grenze);
             zahl2 = zufallszahl(0, grenze - zahl1);
             ergebnis = zahl1 + zahl2;
         }
-        else {
+
+        // Subtraktion
+        else if (rechenart == '-') {
             zahl1 = zufallszahl(0, grenze);
             zahl2 = zufallszahl(0, zahl1);
             ergebnis = zahl1 - zahl2;
+        }
+
+        // Multiplikation
+        else if (rechenart == '*') {
+            zahl1 = zufallszahl(1, grenze);
+            zahl2 = zufallszahl(1, grenze / zahl1);
+            ergebnis = zahl1 * zahl2;
+        }
+
+        // Division
+        else {
+            zahl2 = zufallszahl(1, grenze);
+            int quotient = zufallszahl(1, grenze / zahl2);
+            zahl1 = zahl2 * quotient;
+            ergebnis = quotient;
         }
 
         cout << BLAU;
@@ -160,18 +178,22 @@ int main() {
         cout << "========== HAUPTMENUE ==========\n";
         cout << "1 - Addition (+)\n";
         cout << "2 - Subtraktion (-)\n";
-        cout << "3 - Programm beenden\n";
+        cout << "3 - Multiplikation (*)\n";
+        cout << "4 - Division (/)\n";
+        cout << "5 - Programm beenden\n";
         cout << "================================\n";
         cout << RESET;
 
-        int auswahl = eingabe("Deine Auswahl: ", 1, 3);
+        int auswahl = eingabe("Deine Auswahl: ", 1, 5);
 
-        if (auswahl == 3) {
+        if (auswahl == 5) {
             laeuft = false;
+
             cout << GRUEN;
             cout << "Tschuess! Bis zum naechsten Mal!\n";
             cout << RESET;
         }
+
         else {
 
             char rechenart;
@@ -179,8 +201,14 @@ int main() {
             if (auswahl == 1) {
                 rechenart = '+';
             }
-            else {
+            else if (auswahl == 2) {
                 rechenart = '-';
+            }
+            else if (auswahl == 3) {
+                rechenart = '*';
+            }
+            else {
+                rechenart = '/';
             }
 
             cout << "\nSchwierigkeitsgrad:\n";
