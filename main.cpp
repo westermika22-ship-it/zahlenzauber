@@ -87,8 +87,66 @@ void auswertung(int punkte, int anzahl) {
 }
 
 // Das eigentliche Mathetraining
+
 void training(string name, char rechenart, int grenze) {
 
+    const int ANZAHL = 10;
+    int punkte = 0;
+
+    cout << "\nHallo " << name << "!\n";
+    cout << "Jetzt beginnen deine 10 Aufgaben!\n\n";
+
+    for (int i = 1; i <= ANZAHL; i++) {
+
+        int zahl1, zahl2, ergebnis;
+
+        if (rechenart == '+') {
+            zahl1 = zufallszahl(0, grenze);
+            zahl2 = zufallszahl(0, grenze - zahl1);
+            ergebnis = zahl1 + zahl2;
+        }
+        else if (rechenart == '-') {
+            zahl1 = zufallszahl(0, grenze);
+            zahl2 = zufallszahl(0, zahl1);
+            ergebnis = zahl1 - zahl2;
+        }
+        else if (rechenart == '*') {
+            zahl1 = zufallszahl(0, grenze);
+            zahl2 = zufallszahl(0, grenze);
+            ergebnis = zahl1 * zahl2;
+        }
+        else {
+            zahl2 = zufallszahl(1, grenze);
+            ergebnis = zufallszahl(0, grenze / zahl2);
+            zahl1 = zahl2 * ergebnis;
+        }
+
+        cout << BLAU;
+        cout << "Aufgabe " << i << " von " << ANZAHL << "\n";
+        cout << RESET;
+
+        cout << zahl1 << " " << rechenart
+             << " " << zahl2 << " = ?\n";
+
+        int antwort = eingabe("Deine Antwort: ", 0, grenze * grenze);
+
+        if (antwort == ergebnis) {
+            punkte++;
+
+            cout << GRUEN;
+            cout << "Richtig! Super gemacht!\n\n";
+            cout << RESET;
+        }
+        else {
+            cout << ROT;
+            cout << "Leider falsch!\n";
+            cout << "Richtig waere: " << ergebnis << "\n\n";
+            cout << RESET;
+        }
+    }
+
+    auswertung(punkte, ANZAHL);
+}
     const int ANZAHL = 10;
     int punkte = 0;
 
